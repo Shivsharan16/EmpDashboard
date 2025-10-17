@@ -1,0 +1,124 @@
+<mat-sidenav-container class="sidenav-container">
+  <!-- Side navigation -->
+  <mat-sidenav #drawer mode="side" opened class="sidenav">
+    <mat-toolbar color="primary">Menu</mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/"><mat-icon>home</mat-icon> Home</a>
+      <a mat-list-item routerLink="/profile"><mat-icon>person</mat-icon> Profile</a>
+      <a mat-list-item routerLink="/overview"><mat-icon>dashboard</mat-icon> Overview</a>
+      <a mat-list-item routerLink="/timeline"><mat-icon>timeline</mat-icon> Timeline</a>
+      <a mat-list-item routerLink="/activity"><mat-icon>history</mat-icon> Activity</a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- Main content -->
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="drawer.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>Dashboard  </span>
+      <span class="spacer"></span>
+      <span *ngIf="username"> Welcome, {{ username }}</span>
+
+      <button mat-button (click)="logout()">
+        <mat-icon>logout</mat-icon> Logout
+      </button>
+    </mat-toolbar>
+
+    <div class="content">
+      <h2>Welcome to Dashboard!</h2>
+      <p>This is your dashboard content.</p>
+
+      <!-- Employee Stats Cards -->
+      <div class="dashboard-cards">
+        <mat-card class="dashboard-card stat-card total-employees">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>people</mat-icon>
+            <mat-card-title>Total Employees</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <h3>{{totalEmployees}}</h3>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="dashboard-card stat-card present-today">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>event_available</mat-icon>
+            <mat-card-title>Today's Present</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <h3>{{totalEmployees}}</h3>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="dashboard-card stat-card male-employees">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>male</mat-icon>
+            <mat-card-title>Male Employees</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <h3>{{maleEmployees}}</h3>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="dashboard-card stat-card female-employees">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>female</mat-icon>
+            <mat-card-title>Female Employees</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <h3>{{femaleEmployees}}</h3>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="dashboard-card stat-card on-leave">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>event_busy</mat-icon>
+            <mat-card-title>On Leave</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <h3>{{onLeave}}</h3>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <!-- QR Code & Employee CRUD Cards -->
+      <div class="dashboard-cards">
+        <mat-card class="dashboard-card qr-card">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>qr_code</mat-icon>
+            <mat-card-title>Create QR Code</mat-card-title>
+            <mat-card-subtitle>Generate QR for links or text</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Generate a QR Code for your employees or products easily.</p>
+            <app-qr-generator *ngIf="showQrGenerator"></app-qr-generator>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="primary" (click)="toggleQrGenerator()">
+              <mat-icon>qr_code</mat-icon> Generate
+            </button>
+          </mat-card-actions>
+        </mat-card>
+
+        <mat-card class="dashboard-card employee-card">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>people</mat-icon>
+            <mat-card-title>Employee Management</mat-card-title>
+            <mat-card-subtitle>CRUD Operations</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <p>Manage employees: Add, View, Update, Delete records.</p>
+          </mat-card-content>
+          <mat-card-actions>
+            <app-employee></app-employee>
+            <button mat-stroked-button color="primary" routerLink="/employees">
+              <mat-icon>list</mat-icon> View Employees
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

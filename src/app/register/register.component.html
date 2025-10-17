@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+  <div class="card shadow-lg p-4 rounded-4" style="width: 400px;">
+    <h3 class="text-center mb-4 fw-bold text-success">Register</h3>
+
+    <div *ngIf="message" class="alert" [ngClass]="{'alert-success': messageType==='success', 'alert-danger': messageType==='error'}">
+      {{ message }}
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+     
+      <div class="mb-3">
+        <label for="username" class="form-label fw-semibold">Username</label>
+        <input 
+          id="username" 
+          type="text" 
+          class="form-control form-control-lg" 
+          placeholder="Enter username"
+          formControlName="username" 
+        />
+      </div>
+
+     
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email</label>
+        <input 
+          id="email" 
+          type="email" 
+          class="form-control form-control-lg" 
+          placeholder="Enter email address"
+          formControlName="email" 
+        />
+      </div>
+
+      
+      <div class="mb-3">
+        <label for="password" class="form-label fw-semibold">Password</label>
+        <input 
+          id="password" 
+          type="password" 
+          class="form-control form-control-lg" 
+          placeholder="Create password"
+          formControlName="password" 
+        />
+      </div>
+
+      
+      <div class="d-grid">
+        <button type="submit" class="btn btn-success btn-lg rounded-3" [disabled]="submitting || googleLoading">
+          {{ submitting ? 'Creating Account...' : 'Register' }}
+        </button>
+      </div>
+    </form>
+
+    <div class="mt-4">
+      <div class="text-center mb-3">
+        <hr class="my-3">
+        <span class="text-muted">OR</span>
+        <hr class="my-3">
+      </div>
+      <div id="gsiSignupBtn" class="w-100 d-flex justify-content-center"></div>
+    </div>
+   
+    <div class="text-center mt-3">
+      <p class="mb-0">
+        Already have an account? 
+        <a [routerLink]="['/login']" class="fw-semibold text-primary text-decoration-none">Login</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+

@@ -1,0 +1,90 @@
+
+.content {
+  padding: 16px;
+  height: 600px;
+}
+
+.dashboard-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-card {
+  flex: 1 1 280px;
+  min-width: 280px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease-in-out;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+.total-employees { background-color: #5066e2 !important; color: white; }
+.present-today   { background-color: #50e255 !important; color: white; }
+.male-employees  { background-color: #4b9de0 !important; color: white; }
+.female-employees{ background-color: #e75686 !important; color: white; }
+.on-leave        { background-color: #e4a950 !important; color: white; }
+
+.qr-card       { background-color: #51cddd !important; color: white; }
+.employee-card { background-color: #dd6949 !important; color: white; }
+
+.dashboard-card mat-icon {
+  background-color: rgba(255,255,255,0.2) !important;
+  border-radius: 50%;
+  padding: 8px;
+}
+.dashboard-card mat-card-actions button mat-icon {
+  margin-right: 6px;
+}
+.sidenav {
+  width: 220px;
+  background-color: #8a8ad1;
+  color: white;
+}
+
+.sidenav mat-toolbar {
+  background-color: #3f51b5; 
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.sidenav a.mat-list-item {
+  color: white;
+  border-radius: 8px;
+  margin: 4px 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.sidenav a.mat-list-item:hover {
+  background-color: #3f51b5; 
+  color: white;
+}
+.sidenav a.mat-list-item.active {
+  background-color: #ff9800; 
+  color: white;
+}
+
+.sidenav a.mat-list-item mat-icon {
+  margin-right: 12px;
+  color: inherit;
+}
+mat-toolbar span {
+  color: #0a0701;
+  font-weight: bold;
+  font-size: 20px;
+}
+/* dashboard.component.css */
+.spacer {
+  flex: 1 1 auto;
+}
+/* dashboard.component.css */
+.dashboard-card app-employee {
+  display: block;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 10px;
+}
